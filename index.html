@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Face · I Ching（观相·起卦）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Face · I Ching</div>
+      <div class="brand-sub">观相 · 起卦 · 未来启示</div>
+    </div>
+    <div class="toggles">
+      <button id="toggleNight" class="ghost">夜间模式</button>
+      <button id="resetFlow" class="ghost">重新起卦</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel left">
+      <div class="panel-title">一、设问与主题</div>
+      <label class="label">主题</label>
+      <div class="themes" id="themeList"></div>
+
+      <label class="label">一句话提问（可选）</label>
+      <input id="question" class="input" placeholder="写下你此刻最想知道的事情" />
+
+      <div class="panel-title">二、观相仪式</div>
+      <p class="hint">请允许摄像头，用于“观相仪式”的参与与沉浸（不做身份识别，不保存画面）。</p>
+      <div class="actions">
+        <button id="startCamera" class="primary">开启摄像头</button>
+        <button id="startDivination" class="primary" disabled>起卦 / 解读未来</button>
+      </div>
+
+      <div class="privacy">
+        <div class="privacy-title">隐私说明</div>
+        <p>本应用不要求登录，不保存身份信息；摄像头画面仅在本地即时呈现，不上传、不存储。</p>
+      </div>
+    </section>
+
+    <section class="panel center">
+      <div class="panel-title">观相视域</div>
+      <div class="camera-shell">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="aura"></canvas>
+        <div id="cameraPlaceholder" class="camera-placeholder">
+          <div class="sigil">观</div>
+          <div class="status">等待开启摄像头</div>
+        </div>
+        <div class="scanline"></div>
+        <div class="ritual" id="ritual">
+          <div class="coins">
+            <div class="coin"></div>
+            <div class="coin"></div>
+            <div class="coin"></div>
+          </div>
+          <div class="ritual-text">推演中 · 铜钱翻转 · 爻线生成</div>
+          <div class="bars">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+      </div>
+      <div class="camera-footer">
+        <span id="cameraStatus">尚未启动摄像头</span>
+        <span class="divider"></span>
+        <span id="ritualStatus">静候起卦</span>
+      </div>
+    </section>
+
+    <section class="panel right">
+      <div class="panel-title">三、卦象与启示</div>
+      <div id="result" class="result empty">
+        <div class="empty-state">
+          观相之后，方可起卦。
+        </div>
+      </div>
+      <div class="actions share-row">
+        <button id="downloadPoster" class="ghost" disabled>生成分享海报</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Face · I Ching 是文化体验与娱乐产品，所示内容为启示与思考引导，并非现实决策依据。</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
